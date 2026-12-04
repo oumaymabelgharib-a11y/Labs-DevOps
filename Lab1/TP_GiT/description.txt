@@ -1,0 +1,3 @@
+Dépôt utilisé pour le TP_Git du cours.
+Participant Lab 1
+Synchronisation entre deux copies de travail.

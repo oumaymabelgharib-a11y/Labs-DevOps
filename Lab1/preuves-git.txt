@@ -1,0 +1,205 @@
+git version 2.52.0.windows.1
+> git config --local user.name Participant TP Git
+> git config --local user.email tp-git@example.com
+> git config --local core.autocrlf false
+> git status
+On branch master
+No commits yet
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	burger.txt
+nothing added to commit but untracked files present (use "git add" to track)
+> git add burger.txt
+> git status
+On branch master
+No commits yet
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+	new file:   burger.txt
+> git diff --cached
+diff --git a/burger.txt b/burger.txt
+new file mode 100644
+index 0000000..3788869
+--- /dev/null
++++ b/burger.txt
+@@ -0,0 +1,5 @@
++steak
++salade
++tomate
++cornichon
++fromage
+> git commit -m Ajout burger.txt
+[master (root-commit) e527857] Ajout burger.txt
+ 1 file changed, 5 insertions(+)
+ create mode 100644 burger.txt
+> git status
+On branch master
+nothing to commit, working tree clean
+> git diff
+diff --git a/burger.txt b/burger.txt
+index 3788869..edac3c1 100644
+--- a/burger.txt
++++ b/burger.txt
+@@ -3,3 +3,4 @@ salade
+ tomate
+ cornichon
+ fromage
++oignon
+> git add burger.txt
+> git diff
+> git diff --cached
+diff --git a/burger.txt b/burger.txt
+index 3788869..edac3c1 100644
+--- a/burger.txt
++++ b/burger.txt
+@@ -3,3 +3,4 @@ salade
+ tomate
+ cornichon
+ fromage
++oignon
+> git commit -m Ajout oignon dans burger
+[master 594a294] Ajout oignon dans burger
+ 1 file changed, 1 insertion(+)
+> git add hot_dog.txt
+> git commit -m Ajout hot_dog.txt
+[master f107167] Ajout hot_dog.txt
+ 1 file changed, 3 insertions(+)
+ create mode 100644 hot_dog.txt
+> git add jambon_beurre.txt
+> git commit -m Ajout jambon_beurre.txt
+[master 919a4a2] Ajout jambon_beurre.txt
+ 1 file changed, 3 insertions(+)
+ create mode 100644 jambon_beurre.txt
+> git diff
+diff --git a/hot_dog.txt b/hot_dog.txt
+index 5fdc743..eefb225 100644
+--- a/hot_dog.txt
++++ b/hot_dog.txt
+@@ -1,3 +1,4 @@
+ saucisse
+ pain
+ moutarde
++ketchup
+> git add hot_dog.txt
+> git diff --cached
+diff --git a/hot_dog.txt b/hot_dog.txt
+index 5fdc743..eefb225 100644
+--- a/hot_dog.txt
++++ b/hot_dog.txt
+@@ -1,3 +1,4 @@
+ saucisse
+ pain
+ moutarde
++ketchup
+> git commit -m Ajout ketchup dans hot_dog
+[master a341410] Ajout ketchup dans hot_dog
+ 1 file changed, 1 insertion(+)
+> git add burger.txt
+> git commit -m Ajout sauce dans burger
+[master d9e7f98] Ajout sauce dans burger
+ 1 file changed, 1 insertion(+)
+> git log --graph --pretty=short
+* commit d9e7f980750c15df86318c3ae0e747bff32617a2
+| Author: Participant TP Git <tp-git@example.com>
+|
+|     Ajout sauce dans burger
+|
+* commit a34141014a6b1faaf6a5be040c155ba35bcd5773
+| Author: Participant TP Git <tp-git@example.com>
+|
+|     Ajout ketchup dans hot_dog
+|
+* commit 919a4a22838ad16c990257c6cc39dc23d29b756f
+| Author: Participant TP Git <tp-git@example.com>
+|
+|     Ajout jambon_beurre.txt
+|
+* commit f107167eb5208942c4a5b28250d5142d34de1b02
+| Author: Participant TP Git <tp-git@example.com>
+|
+|     Ajout hot_dog.txt
+|
+* commit 594a294e0ae49cf017bcf554f20663e5d948dba3
+| Author: Participant TP Git <tp-git@example.com>
+|
+|     Ajout oignon dans burger
+|
+* commit e5278575c127ec9916258e7b628fb0e0bc56976e
+  Author: Participant TP Git <tp-git@example.com>
+      Ajout burger.txt
+> git add burger.txt
+> git status --short
+M  burger.txt
+> git reset burger.txt
+Unstaged changes after reset:
+M	burger.txt
+> git status --short
+ M burger.txt
+> git checkout -- burger.txt
+> git status
+On branch master
+nothing to commit, working tree clean
+> git -c advice.detachedHead=false checkout e5278575c127ec9916258e7b628fb0e0bc56976e
+> git status
+HEAD detached at e527857
+nothing to commit, working tree clean
+> git log --oneline
+e527857 Ajout burger.txt
+> git log --oneline --all
+d9e7f98 Ajout sauce dans burger
+a341410 Ajout ketchup dans hot_dog
+919a4a2 Ajout jambon_beurre.txt
+f107167 Ajout hot_dog.txt
+e527857 Ajout burger.txt
+594a294 Ajout oignon dans burger
+burger.txt
+> git checkout master
+> git status
+On branch master
+nothing to commit, working tree clean
+> git branch
+* master
+burger.txt
+hot_dog.txt
+jambon_beurre.txt
+> git config --local user.name Participant TP Git
+> git config --local user.email tp-git@example.com
+> git config --local core.autocrlf false
+> git remote
+origin
+> git add description.txt
+> git commit
+[master (root-commit) 8ebef2a] Ajout de la description du TP Git
+ 1 file changed, 1 insertion(+)
+ create mode 100644 description.txt
+> git push -u origin master
+branch 'master' set up to track 'origin/master'.
+> git clone ./remotes/TP_GiT.git tmp/TP_GiT
+> git add description.txt
+> git commit -m Deuxieme revision
+[master 7ea99a8] Deuxieme revision
+ 1 file changed, 1 insertion(+)
+> git log --oneline
+7ea99a8 Deuxieme revision
+8ebef2a Ajout de la description du TP Git
+> git push origin master
+> git log --oneline
+8ebef2a Ajout de la description du TP Git
+> git pull --ff-only
+Updating 8ebef2a..7ea99a8
+Fast-forward
+ description.txt | 1 +
+ 1 file changed, 1 insertion(+)
+> git log --oneline
+7ea99a8 Deuxieme revision
+8ebef2a Ajout de la description du TP Git
+> git status --short
+ D description.txt
+> git checkout -- description.txt
+> git status
+On branch master
+Your branch is up to date with 'origin/master'.
+nothing to commit, working tree clean
+> git -C TP_GiT remote -v
+origin	././remotes/TP_GiT.git (fetch)
+origin	././remotes/TP_GiT.git (push)

@@ -1,0 +1,112 @@
+> git remote
+origin
+> git log --oneline --max-count=10
+8b61ae5
+153eaee commit 1
+26b03ee commit 1
+a2496b4 commit 1
+> git config --local user.name Participant TP Git
+> git config --local user.email tp-git@example.com
+> git config --local core.autocrlf false
+> git branch -m master master-amont
+> git checkout -b master 153eaee
+> git branch
+* master
+  master-amont
+> git status
+On branch master
+You are in a sparse checkout with 1% of tracked files present.
+
+nothing to commit, working tree clean
+> git branch fr-main
+> git branch
+  fr-main
+* master
+  master-amont
+> git checkout fr-main
+> git branch
+* fr-main
+  master
+  master-amont
+> git status
+On branch fr-main
+You are in a sparse checkout with 1% of tracked files present.
+
+nothing to commit, working tree clean
+> git add src/java/test/Test.java
+> git commit -m Ajout de la methode main
+[fr-main 4eb2735] Ajout de la methode main
+ 1 file changed, 2 insertions(+)
+> git add src/java/test/Test.java
+> git commit -m Affiche 1
+[fr-main 7b3ccf7] Affiche 1
+ 1 file changed, 1 insertion(+)
+> git add src/java/test/Test.java
+> git commit -m Affiche 2
+[fr-main eb79376] Affiche 2
+ 1 file changed, 1 insertion(+)
+> git add src/java/test/Test.java
+> git commit -m Affiche 3
+[fr-main 3008b8d] Affiche 3
+ 1 file changed, 1 insertion(+)
+> git log --oneline master..fr-main
+3008b8d Affiche 3
+eb79376 Affiche 2
+7b3ccf7 Affiche 1
+4eb2735 Ajout de la methode main
+> javac -d ../tmp/cc-classes src/java/test/Test.java
+> java -cp ../tmp/cc-classes test.Test
+1
+2
+3
+> git checkout master
+> git status
+On branch master
+You are in a sparse checkout with 1% of tracked files present.
+
+nothing to commit, working tree clean
+> git merge --no-ff fr-main -m Fusion de fr-main dans master
+Merge made by the 'ort' strategy.
+ src/java/test/Test.java | 5 +++++
+ 1 file changed, 5 insertions(+)
+> javac -d ../tmp/cc-classes src/java/test/Test.java
+> java -cp ../tmp/cc-classes test.Test
+1
+2
+3
+> git log --graph --oneline --decorate --all
+*   0daa30c (HEAD -> master) Fusion de fr-main dans master
+|\
+| * 3008b8d (fr-main) Affiche 3
+| * eb79376 Affiche 2
+| * 7b3ccf7 Affiche 1
+| * 4eb2735 Ajout de la methode main
+|/
+| * b90cf73 (origin/dependabot/npm_and_yarn/web/Template/decode-uri-component-0.2.2) Bump decode-uri-component from 0.2.0 to 0.2.2 in /web/Template
+| | * 78741a2 (origin/dependabot/npm_and_yarn/web/Template/engine.io-and-browser-sync-6.2.1) Bump engine.io and browser-sync in /web/Template
+| |/
+| | * ac05ef0 (origin/dependabot/npm_and_yarn/web/Template/socket.io-parser-and-browser-sync-4.2.1) Bump socket.io-parser and browser-sync in /web/Template
+| |/
+| | * 1616ab6 (origin/dependabot/npm_and_yarn/web/Template/bootstrap-4.3.1) Bump bootstrap from 4.1.1 to 4.3.1 in /web/Template
+| |/
+| | * edb7de3 (origin/dependabot/npm_and_yarn/web/Template/chart.js-2.9.4) Bump chart.js from 2.7.1 to 2.9.4 in /web/Template
+| |/
+| | * d0742e3 (origin/dependabot/npm_and_yarn/web/Template/jquery-3.5.0) Bump jquery from 3.2.1 to 3.5.0 in /web/Template
+| |/
+| * 8b61ae5 (origin/master, origin/HEAD, master-amont)
+|/
+* 153eaee commit 1
+* 26b03ee commit 1
+* a2496b4 commit 1
+> git log --merges --oneline -1
+0daa30c Fusion de fr-main dans master
+> git show -s --format=%h %P %s HEAD
+0daa30c 153eaeec64867e78cedaf55db31ec32c6ad2090f 3008b8d643b6a67747a8ebeceeb71c8bf56ddcc6 Fusion de fr-main dans master
+> git status
+On branch master
+You are in a sparse checkout with 1% of tracked files present.
+
+nothing to commit, working tree clean
+> git remote -v
+origin	https://github.com/lachgar/cc.git (fetch) [blob:none]
+origin	https://github.com/lachgar/cc.git (push)

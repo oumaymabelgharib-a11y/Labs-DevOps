@@ -1,0 +1,24 @@
+> git -C TP_GiT push https://github.com/oumaymabelgharib-a11y/TP_GiT.git 8ebef2a:refs/heads/lab1-synchronisation
+> git clone --single-branch -b lab1-synchronisation https://github.com/oumaymabelgharib-a11y/TP_GiT.git tmp/GitHub/TP_GiT
+> git -C tmp/GitHub/TP_GiT log -1 --oneline
+8ebef2a Ajout de la description du TP Git
+> git -C TP_GiT push https://github.com/oumaymabelgharib-a11y/TP_GiT.git master:refs/heads/lab1-synchronisation
+> git -C tmp/GitHub/TP_GiT pull --ff-only
+Updating 8ebef2a..7ea99a8
+Fast-forward
+ description.txt | 1 +
+ 1 file changed, 1 insertion(+)
+> git -C tmp/GitHub/TP_GiT log -2 --oneline
+7ea99a8 Deuxieme revision
+8ebef2a Ajout de la description du TP Git
+> git -C tmp/GitHub/TP_GiT status --short
+ D description.txt
+> git -C tmp/GitHub/TP_GiT restore description.txt
+> git -C tmp/GitHub/TP_GiT status
+On branch lab1-synchronisation
+Your branch is up to date with 'origin/lab1-synchronisation'.
+
+nothing to commit, working tree clean
+> git ls-remote https://github.com/oumaymabelgharib-a11y/TP_GiT.git refs/heads/master refs/heads/lab1-synchronisation
+7ea99a8cc7ea8d3cada919888722b57dd6c6300c	refs/heads/lab1-synchronisation
+22bf9ec358418cd9a6cadf22b9d7d03abcb87e8f	refs/heads/master

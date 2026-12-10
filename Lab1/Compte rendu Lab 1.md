@@ -1,41 +1,73 @@
-﻿# Lab 1 — Git
+# Lab 1 — Git
 
-## Résultats vérifiés
+## Dépôt `sandwich`
 
-- Git 2.52.0.windows.1. Les commits du lab utilisent une identité pédagogique limitée aux commandes exécutées, `Participant Lab 1 <lab1@example.invalid>`. L'identité Git globale reste à renseigner avec le nom et l'adresse choisis par le participant.
-- `sandwich` sur `master` contient six commits qui touchent chacun un seul fichier. Le premier est `f1e7196` et le dernier `51ad089`. Avant le premier ajout, `git status` signalait `burger.txt` comme non suivi. Pour l'ajout d'oignon, `git diff` affichait la ligne avant `git add`. Après l'ajout, la ligne était visible dans `git diff --cached`.
-- Pour l'annulation, `git status --short` est passé de `M  burger.txt` à ` M burger.txt` après `git reset burger.txt`, puis à une sortie vide après `git checkout -- burger.txt`. Au checkout du premier commit, HEAD était détachée et seul `burger.txt` était présent. Le retour sur `master` a rétabli les trois fichiers.
-- [TP_GiT sur GitHub](https://github.com/oumaymabelgharib-a11y/TP_GiT) est privé. Le premier commit, `320ca55`, a utilisé un éditeur de message scripté sans l'option `-m`. Après le deuxième commit, `3ce9371`, le dépôt a été poussé et cloné dans `tmp/TP_GiT-GitHub`. Un nouveau push a permis de vérifier que `git pull --ff-only` avançait la seconde copie jusqu'à `22bf9ec`. Après suppression locale, `git checkout -- description.txt` a restauré le fichier et le statut est redevenu propre. Le dépôt nu `TP_GiT-distant.git` et la copie `tmp/TP_GiT` ont servi à la répétition locale de la synchronisation.
-- Dans `cc`, le sommet de la branche amont (`8b61ae5`) contenait déjà les trois affichages. La branche locale `master` du TP est partie de `153eaee`, où la classe était vide. Le sommet amont reste accessible sur `master-amont` et `origin/master`. Les quatre commits de `fr-main` sont `116038b`, `8d320a3`, `9ca4acd` et `7806877`. La fusion locale avec `--no-ff` a produit `e329f83`, dont les parents sont `153eaee` et `7806877`. Le graphe a été vérifié en CLI. La classe `test.Test` a été compilée avec le JDK d'Android Studio et a affiché `1`, `2`, `3` sur trois lignes.
+Git 2.52.0.windows.1 a servi à réaliser le lab sous PowerShell. Les commits utilisent l’identité fictive `Participant TP Git <tp-git@example.com>`, configurée dans chaque dépôt de travail.
 
-## Exercices
+| Commit | Modification |
+| --- | --- |
+| `e527857` | Création de `burger.txt` |
+| `594a294` | Ajout de l’oignon au burger |
+| `f107167` | Création de `hot_dog.txt` |
+| `919a4a2` | Création de `jambon_beurre.txt` |
+| `a341410` | Ajout du ketchup au hot-dog |
+| `d9e7f98` | Ajout de la sauce au burger |
 
-1. La copie de travail contient les fichiers sur disque (`git diff` inspecte les changements suivis hors index). L'index contient ce que Git prépare pour le prochain commit (`git add`). Le dépôt conserve l'historique (`git log`).
-2. `burger.txt` vient d'être créé. Git ne connaît encore aucune version de ce fichier dans l'index ni dans un commit.
-3. `git diff` compare la copie de travail à l'index. `git diff --cached` compare l'index à HEAD. Si un autre fichier a été ajouté à l'index par mégarde, le second diff permet de le repérer avant le commit.
-4. La modification entre dans l'historique lorsque `git commit` enregistre le contenu préparé dans l'index.
-5. Chaque commit ordinaire du TP effectue une création ou une modification ciblée sur un seul fichier. Cette granularité facilite la relecture, la recherche de régressions et l'annulation ciblée.
-6. En PowerShell, exécuter `Set-Content -Encoding utf8 hot_dog.txt @('saucisse','pain','moutarde')`, puis `git add hot_dog.txt`, `git commit -m "Ajout hot_dog.txt"` et `git log -1 --stat`.
-7. La version indexée du premier fichier entrera dans le prochain commit. La modification hors index du second restera dans la copie de travail.
-8. Le diff permet de contrôler les changements suivis avant de les sélectionner. Pour les nouveaux fichiers, consulter aussi `git status`, car le diff standard ne les affiche pas.
-9. `git log --graph --pretty=short` dessine les relations entre les commits et affiche leur sujet. Les bifurcations et les fusions sont ainsi visibles.
-10. `git reset burger.txt` remet l'entrée d'index à l'état de HEAD et conserve les modifications sur disque.
-11. `git checkout -- burger.txt` réécrit le fichier depuis l'index. Les modifications locales hors index sont perdues. Après le reset de la Q10, la version restaurée correspond à HEAD.
-12. Exécuter `git add burger.txt`, `git reset burger.txt`, puis `git diff -- burger.txt` pour constater que la modification locale est toujours présente.
-13. Pour restaurer la version committée même après un ajout à l'index, exécuter `git reset burger.txt`, puis `git checkout -- burger.txt`.
-14. `git checkout <COMMIT_ID>` détache HEAD et matérialise les fichiers du commit choisi. `git log` part de ce commit et parcourt ses ancêtres.
-15. `git log --all` ajoute les références locales au parcours. Il montre donc les commits plus récents accessibles depuis `master` pendant que HEAD est détachée.
-16. HEAD pointe directement vers un commit. Les nouveaux commits ne font alors avancer aucune branche. Une branche créée avant ou après ces commits leur donne une référence durable.
-17. Exécuter `git checkout master`, puis `git status` pour vérifier le retour.
-18. `git clone` configure généralement `origin` avec l'URL source et crée les références distantes correspondantes.
-19. `git commit` écrit dans le dépôt local. GitHub reçoit le commit lors d'un push.
-20. `git push origin master` transmet les objets nécessaires et met à jour la branche `master` du dépôt `origin` si le serveur accepte l'opération.
-21. Dans la seconde copie, `git pull` récupère les nouveaux commits et les intègre à la branche courante. Ici, le pull a avancé directement la branche avec `--ff-only`.
-22. Après une suppression locale hors index, utiliser `git checkout -- description.txt` ou `git restore -- description.txt`. Les deux restaurent le fichier depuis l'index.
-23. Le clone reçoit l'état publié au moment de son exécution. Les commits poussés plus tard deviennent disponibles à la récupération suivante.
-24. `git branch` affiche un astérisque devant la branche courante. `git status` indique également son nom.
-25. `git branch fr-main` crée la référence `fr-main` au commit courant et conserve la branche de travail.
-26. `git checkout fr-main` rattache HEAD à la branche et charge ses fichiers. Avec un identifiant de commit, la même commande détache HEAD.
-27. Chaque ligne peut être examinée ou annulée indépendamment. Les messages utilisés sont `Affiche 1`, `Affiche 2` et `Affiche 3`.
-28. La branche courante reçoit le résultat. Sur `master`, `git merge fr-main` avance `master`. Sur `fr-main`, la fusion inverse avancerait `fr-main` si une intégration était nécessaire.
-29. Un commit de fusion a au moins deux parents. On peut le repérer avec `git log --graph --oneline --all`, le lister avec `git log --merges` et vérifier ses parents avec `git rev-list --parents -n 1 e329f83`.
+`git status` a affiché `burger.txt` comme fichier non suivi, puis comme fichier indexé après `git add`. L’ajout de l’oignon est apparu dans `git diff` avant indexation, puis dans `git diff --cached` après indexation. Pour l’ajout temporaire de `pickles`, le statut court est passé de `M ` à ` M` après `git reset burger.txt`. La restauration avec `git checkout -- burger.txt` a remis le dépôt dans un état propre.
+
+Le checkout de `e527857` a détaché HEAD et ramené le dossier à son état initial, avec le seul fichier `burger.txt`. Le retour sur `master` a retrouvé les trois recettes et le commit `d9e7f98`.
+
+## Synchronisation de `TP_GiT`
+
+Le dépôt nu `remotes/TP_GiT.git` a servi à une première exécution locale. Le premier commit (`8ebef2a`) a été créé sans `-m`, avec un script temporaire fourni à Git comme éditeur de message. Il a été poussé avant le clonage de `tmp/TP_GiT`.
+
+Après le second push, la copie `tmp/TP_GiT` était encore sur `8ebef2a`. `git pull --ff-only` l’a avancée jusqu’à `7ea99a8`. La suppression de `description.txt` a été détectée par Git, puis le fichier a été restauré avec `git checkout -- description.txt`. Les deux copies ont retrouvé le même commit et un état propre.
+
+Le dépôt GitHub `TP_GiT` existait déjà avec un commit sur `master`. L’exercice a donc été rejoué sur la branche dédiée `lab1-synchronisation`. Après publication de `8ebef2a`, un clone GitHub a été créé dans `tmp/GitHub/TP_GiT`. Le second push a publié `7ea99a8`. Le `pull --ff-only` a récupéré ce commit, puis `git restore description.txt` a rétabli le fichier supprimé dans ce clone. [Branche GitHub](https://github.com/oumaymabelgharib-a11y/TP_GiT/tree/lab1-synchronisation)
+
+Les sorties des commandes sont consignées dans [preuves-git.txt](preuves-git.txt) et [preuves-github.txt](preuves-github.txt).
+
+## Branches et fusion dans `lachgar/cc`
+
+Le commit amont `8b61ae5` contenait déjà la méthode `main` et ses trois affichages. La branche locale `master` du lab a donc été créée au commit précédent `153eaee`, où la classe `Test` existait sans cette méthode. `master-amont` conserve le sommet d’origine. Le clone filtré dans `cc-lab` matérialise le fichier Java nécessaire à l’exercice.
+
+| Commit sur `fr-main` | Modification |
+| --- | --- |
+| `4eb2735` | Ajout de la méthode `main` |
+| `7b3ccf7` | Ajout de `System.out.println("1");` |
+| `eb79376` | Ajout de `System.out.println("2");` |
+| `3008b8d` | Ajout de `System.out.println("3");` |
+
+Le retour sur `master` a retrouvé la classe sans les ajouts. `git merge --no-ff fr-main` a ensuite créé le commit `0daa30c`, dont les deux parents sont `153eaee` et `3008b8d`. La compilation et l’exécution de `test.Test` ont produit `1`, `2` et `3` sur trois lignes, avant et après la fusion. La fusion a été effectuée localement. [Sorties des commandes et graphe](preuves-cc.txt)
+
+## Réponses aux exercices
+
+1. **Copie de travail** — fichiers édités sur disque, visibles avec `git status`. **Index** — contenu sélectionné via `git add` pour le prochain commit. **Dépôt** — historique enregistré, consultable avec `git log`.
+2. `burger.txt` est nouveau et Git ne l’a encore ni indexé ni enregistré dans un commit.
+3. `git diff` compare la copie de travail à l’index. `git diff --cached` compare l’index à HEAD. Si un fichier de configuration a été ajouté par erreur à l’index, la seconde commande révèle son contenu avant le commit.
+4. La modification entre dans l’historique quand `git commit` réussit. Le commit enregistre le contenu de l’index.
+5. Chaque commit crée ou modifie un seul fichier pour une action ciblée. Cela simplifie la revue et permet d’annuler une action précise.
+6. Sous PowerShell, exécuter `@('saucisse','pain','moutarde') | Set-Content -Encoding UTF8 hot_dog.txt`, puis `git add hot_dog.txt`, `git commit -m "Ajout hot_dog.txt"` et `git log -1 --stat`.
+7. Le fichier indexé entrera dans le prochain commit. La modification de l’autre fichier reste dans la copie de travail jusqu’à son indexation.
+8. Cela permet de relire les modifications suivies avant de décider lesquelles indexer. Les nouveaux fichiers sont repérables avec `git status`.
+9. `git log --graph --pretty=short` affiche les relations entre commits sous forme de graphe ASCII avec des informations de commit abrégées.
+10. `git reset burger.txt` remet l’entrée de l’index à la version de HEAD et conserve la modification sur disque.
+11. `git checkout -- burger.txt` recopie la version de l’index sur disque. La modification locale non indexée est écrasée.
+12. Après `git add burger.txt`, exécuter `git reset -- burger.txt`, puis `git status --short` et `git diff -- burger.txt` pour vérifier que la modification existe toujours.
+13. Pour remettre l’index puis la copie de travail à la version du dernier commit, exécuter `git reset -- burger.txt`, puis `git checkout -- burger.txt`.
+14. `git checkout <COMMIT_ID>` charge l’état d’un commit et fait pointer HEAD directement vers lui. `git log` ne parcourt alors que ses ancêtres.
+15. `git log --all` parcourt aussi les commits accessibles depuis les autres références, dont le sommet de `master`.
+16. En HEAD détachée, HEAD pointe directement vers un commit. Les nouveaux commits restent sans branche et deviennent difficiles à retrouver après un retour sur une branche.
+17. Exécuter `git checkout master` puis vérifier la branche et l’état des fichiers avec `git status`.
+18. `git clone` configure en général le distant `origin`, les références de suivi distantes et la branche locale qui suit la branche par défaut du distant.
+19. Le commit est d’abord enregistré dans le dépôt local. GitHub le reçoit quand un push transmet les objets et met à jour une branche distante.
+20. `git push origin master` envoie les commits nécessaires et demande la mise à jour de la branche `master` sur `origin`.
+21. `git pull` récupère les nouveautés du distant et les intègre dans la branche de la seconde copie. Dans ce lab, l’intégration s’est faite par avance rapide.
+22. Avec l’index intact, exécuter `git checkout -- description.txt` ou `git restore --source=HEAD -- description.txt`.
+23. Le clone récupère les commits publiés au moment de l’opération. Les commits publiés par la suite arrivent après une synchronisation.
+24. `git branch` marque la branche courante avec `*`. `git status` l’indique aussi dans la première ligne.
+25. `git branch fr-main` crée la référence `fr-main` au commit courant. Le changement de branche se fait ensuite avec `git checkout fr-main`.
+26. `git checkout fr-main` charge l’état de cette branche et y rattache HEAD. Un checkout par identifiant de commit détache HEAD.
+27. Un commit par ligne permet de relire ou d’annuler chaque ajout séparément. Messages proposés `Affiche 1`, `Affiche 2` et `Affiche 3`.
+28. La fusion intègre la branche donnée dans la branche courante. Depuis `master`, `git merge fr-main` avance `master`. Depuis `fr-main`, `git merge master` peut avancer `fr-main` si elle ne contient pas déjà `master`.
+29. Un commit de fusion a au moins deux parents. On le repère avec `git log --merges --oneline` et on vérifie ses parents avec `git show -s --format=%P <commit>`.
